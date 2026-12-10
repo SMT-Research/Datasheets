@@ -83,7 +83,7 @@ jobs:
             # Extract branch name from path for a label
             B_NAME=$(echo "$REL_PATH" | cut -d'/' -f2)
 
-            echo "<li><a href=\"$REL_PATH\">$DISPLAY_NAME</a> <span class=\"branch-label\">($B_NAME)</span></li>" >> gh-pages-destination/index.html
+            echo "<li><a href=\"$REL_PATH\">$DISPLAY_NAME</a></li>" >> gh-pages-destination/index.html
           done
 
           echo "</ul></body></html>" >> gh-pages-destination/index.html
