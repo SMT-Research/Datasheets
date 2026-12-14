@@ -75,17 +75,21 @@ jobs:
             <ul>
           EOF
 
-          # 6. Loop through all PDF files in the gh-pages 'datasheets' folder to build the list
-          find gh-pages-destination/datasheets -name "*.pdf" | sort | while read -r file; do
+          # 6. Build the list, sorted purely by the PDF filename (case-insensitive)
+          find gh-pages-destination/datasheets -name "*.pdf" | while read -r file; do
+            # Prepend the lowercase filename and a delimiter (||) for clean sorting
+            echo "$(basename "$file" | tr '[:upper:]' '[:lower:]')||$file"
+          done | sort | cut -d'|' -f3- | while read -r file; do
+
             # Calculate the relative URL for the link
             REL_PATH=$(echo "$file" | sed 's|gh-pages-destination/||')
-            
+
             # Create a pretty display name from the filename
             DISPLAY_NAME=$(basename "$file" .pdf | tr '-' ' ' | sed -E 's/\b([a-z])/\U\1/g')
-            
+
             # Extract branch name from path for a label
             B_NAME=$(echo "$REL_PATH" | cut -d'/' -f2)
-            
+
             echo "<li><a href=\"$REL_PATH\">$DISPLAY_NAME</a> <span class=\"branch-label\">$B_NAME</span></li>" >> gh-pages-destination/index.html
           done
 
